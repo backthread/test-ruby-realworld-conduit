@@ -28,6 +28,7 @@ class ArticlesController < ApplicationController
     @article.user = current_user
 
     if @article.save
+      PublishNotificationJob.perform_later(@article.id)
       render :show
     else
       render json: { errors: @article.errors }, status: :unprocessable_entity
